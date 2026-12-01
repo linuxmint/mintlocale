@@ -13,10 +13,13 @@ except ImportError as err:
     import ConfigParser as configparser
 
 import gi
+from gi.repository import GLib
+GLib.set_prgname("mintlocale")
+
 gi.require_version('Gtk', '3.0')
 gi.require_version('AccountsService', '1.0')
 gi.require_version('XApp', '1.0')
-from gi.repository import Gtk, AccountsService, Gio, GLib, Gdk, GdkPixbuf, XApp
+from gi.repository import Gtk, AccountsService, Gio, Gdk, GdkPixbuf, XApp
 
 
 # Used to detect Debian derivatives (we don't want to show APT features in other distros)
