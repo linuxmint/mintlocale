@@ -150,14 +150,19 @@ class MintLocale:
                 continue
             if specific_only and language_pack.language == "" and "LANG" not in language_pack.package:
                 continue
-            pkgname = language_pack.package.replace("LANG", language_code).replace("COUNTRY", country_code)
-            if pkgname in ["hunspell-de-de", "hunspell-de-at", "hunspell-de-ch"]:
-                # hunspell-de-xx-frami is preferred instead, and conflicts with it
-                continue
-            if pkgname in names or pkgname not in self.cache:
-                continue
-            names.append(pkgname)
-            packs.append((pkgname, language_pack.dependency))
+            pkgnames = [language_pack.package.replace("LANG", language_code).replace("COUNTRY", country_code)]
+            if language_code == "zh" and language_pack.package.endswith("LANG-COUNTRY"):
+                # Chinese packages are also named after the script, as in check-language-support
+                script = "hans" if country_code in ("cn", "sg") else "hant"
+                pkgnames.append(language_pack.package.replace("LANG-COUNTRY", "zh-" + script))
+            for pkgname in pkgnames:
+                if pkgname in ["hunspell-de-de", "hunspell-de-at", "hunspell-de-ch"]:
+                    # hunspell-de-xx-frami is preferred instead, and conflicts with it
+                    continue
+                if pkgname in names or pkgname not in self.cache:
+                    continue
+                names.append(pkgname)
+                packs.append((pkgname, language_pack.dependency))
         return packs
 
     def build_lang_list(self, refresh_cache=True):
